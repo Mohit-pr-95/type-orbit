@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "OneDrive/Documents/my_work/JS-learning/typeGarden/index.html"
+        ],
+        "createdAt": "2026-12-05T04:53:17.485Z",
+        "reason": "agent triaged: tied to live gardener presence count and matches original Type Garden source"
+      }
+    ]
+  }
+}

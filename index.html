@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Type Garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&family=Syne:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div data-tg="app">
+    <canvas data-tg="canvas"></canvas>
+    <div data-tg="peers" aria-hidden="true"></div>
+    <input data-tg="input" aria-label="Type to grow a garden" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+
+    <div data-tg="styles" role="group" aria-label="Text style">
+      <button type="button" data-tg="style-btn" data-style="garden">Garden</button>
+      <button type="button" data-tg="style-btn" data-style="orbit">Orbit</button>
+    </div>
+
+    <div data-tg="modes" role="group" aria-label="View mode">
+      <button type="button" data-tg="mode-btn" data-mode="type">Type</button>
+      <button type="button" data-tg="mode-btn" data-mode="poster">Poster</button>
+    </div>
+
+    <div data-tg="bar">
+      <div data-tg="hints">
+        <span data-tg="fine">type to grow</span><span data-tg="coarse">tap to type</span>
+        <span>space cuts</span>
+        <span data-tg="fine">backspace withers</span><span data-tg="coarse">⌫ withers</span>
+        <span data-tg="fine">enter clears</span><span data-tg="coarse">return clears</span>
+        <span data-tg="count"></span>
+      </div>
+      <div data-tg="ctrls">
+        <div data-tg="pal" role="group" aria-label="Color palette"></div>
+        <button type="button" data-tg="btn" data-action="png">PNG</button>
+        <button type="button" data-tg="btn" data-action="svg">SVG</button>
+      </div>
+    </div>
+
+    <div data-tg="poster" hidden>
+      <div data-tg="panel">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div data-tg="poster-title">Poster</div>
+          <div data-tg="poster-info" style="color:#8C8C8C"></div>
+        </div>
+
+        <div data-tg="poster-sec">
+          <div data-tg="poster-label">Style</div>
+          <div data-tg="poster-styles" role="group" aria-label="Poster text style">
+            <button type="button" data-tg="poster-style-btn" data-style="garden">
+              <span style="font-size:13px">Garden</span>
+              <span style="color:#8C8C8C;font-size:11px">Playfair · Roses</span>
+            </button>
+            <button type="button" data-tg="poster-style-btn" data-style="orbit">
+              <span style="font-size:13px">Orbit</span>
+              <span style="color:#8C8C8C;font-size:11px">Syne · Ribbons</span>
+            </button>
+          </div>
+        </div>
+
+        <div data-tg="poster-sec">
+          <label for="tg-poster-words" data-tg="poster-label">Words</label>
+          <input id="tg-poster-words" data-tg="poster-text" type="text" spellcheck="false" autocomplete="off">
+          <button type="button" data-tg="regrow">Regrow garden</button>
+        </div>
+
+        <div data-tg="poster-sec">
+          <div data-tg="poster-label">Motion</div>
+          <div data-tg="presets"></div>
+        </div>
+
+        <div data-tg="poster-sec">
+          <div data-tg="poster-label">Palette</div>
+          <div data-tg="pal-grid"></div>
+        </div>
+
+        <div data-tg="export-box">
+          <div data-tg="poster-label">Export · 1080 × 1080 loop</div>
+          <button type="button" data-tg="export-video"></button>
+          <button type="button" data-tg="export-frames">PNG frames (.zip)</button>
+          <div data-tg="status" style="color:#8C8C8C;min-height:16px"></div>
+        </div>
+      </div>
+
+      <div data-tg="stage">
+        <canvas data-tg="pcanvas" width="1080" height="1080"></canvas>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

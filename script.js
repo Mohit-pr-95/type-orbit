@@ -45,7 +45,7 @@
           svgFont: "Syne, sans-serif",
         },
       };
-      this.F = this.STYLES.garden.font;
+      this.F = this.STYLES.orbit.font;
       this.C = {
         red: "#FF1400",
         blue: "#3257FF",
@@ -97,7 +97,7 @@
       ];
       this.state = {
         mode: "type",
-        style: "garden",
+        style: "orbit",
         preset: "breathe",
         palette: 0,
         text: "in bloom",
